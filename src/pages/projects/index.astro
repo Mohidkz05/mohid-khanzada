@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageSign from '../../components/PageSign.astro';
+import Board from '../../components/Board.astro';
+import { projectServices } from '../../lib/services';
+
+const services = await projectServices();
+const itemList = {
+  '@type': 'ItemList',
+  name: 'Projects by Mohid Khanzada',
+  itemListElement: services.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(s.href, Astro.site).toString(),
+    name: s.service,
+  })),
+};
+---
+<Base
+  title="Projects: AI systems, developer tools and apps"
+  description="Projects by Mohid Khanzada: tack, riches-to-rags, Patchnote, SoundSentinal, QualAI and more. AI developer tooling, RAG infrastructure, Next.js apps and ML research."
+  breadcrumbs={[{ name: 'Projects', path: '/projects/' }]}
+  schema={[itemList]}
+>
+  <PageSign
+    title="Projects"
+    lede="AI infrastructure, developer tooling, apps and research. Each one links to its code and a short case study."
+  />
+  <div class="wrap">
+    <Board caption="All projects" services={services} timeLabel="Year" />
+  </div>
+</Base>

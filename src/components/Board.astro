@@ -1,0 +1,225 @@
+---
+import StatusMark, { type Status } from './StatusMark.astro';
+import Icon from './Icon.astro';
+
+export type Service = {
+  time: string;
+  service: string;
+  operator?: string;
+  destination: string;
+  platform: string;
+  status: Status;
+  href: string;
+  external?: boolean;
+};
+
+interface Props {
+  caption: string;
+  services: Service[];
+  headingId?: string;
+  timeLabel?: string;
+  /** Bill the first service at lead size: size is billing. */
+  featured?: boolean;
+}
+const { caption, services, timeLabel = 'Time', featured = false } = Astro.props;
+---
+<div class="board">
+  <table>
+    <caption class="visually-hidden">{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="c-time">{timeLabel}</th>
+        <th scope="col" class="c-service">Service</th>
+        <th scope="col" class="c-dest">Destination</th>
+        <th scope="col" class="c-plat">Platform</th>
+        <th scope="col" class="c-status">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {services.map((s, i) => (
+        <tr class:list={[{ lead: featured && i === 0 }]}>
+          <td class="c-time">{s.time}</td>
+          <th scope="row" class="c-service">
+            <a href={s.href} rel={s.external ? 'noopener' : undefined}>
+              <span class="svc-name">{s.service}</span>
+              {s.operator && <span class="svc-op">{s.operator}</span>}
+            </a>
+          </th>
+          <td class="c-dest">{s.destination}</td>
+          <td class="c-plat"><span class="plat">{s.platform}</span></td>
+          <td class="c-status">
+            <StatusMark status={s.status} />
+            <Icon name={s.external ? 'arrow-up-right' : 'arrow-right'} class="row-arrow" />
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .board {
+    border-top: 2px solid var(--board-rule-strong);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  thead th {
+    padding: var(--space-3) var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--on-board-muted);
+    border-bottom: 1px solid var(--board-rule);
+  }
+  tbody tr {
+    position: relative;
+    border-bottom: 1px solid var(--board-rule);
+    transition: background-color 200ms var(--ease-out);
+  }
+  tbody tr:hover,
+  tbody tr:focus-within {
+    background: var(--board-raised);
+  }
+  td,
+  tbody th {
+    padding: var(--space-4) var(--space-3);
+    text-align: left;
+    vertical-align: baseline;
+    font-weight: 400;
+  }
+  .c-time {
+    width: 6ch;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 600;
+    color: var(--amber);
+  }
+  .c-service a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1em;
+    text-decoration: none;
+  }
+  /* The whole row is one target. */
+  .c-service a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .c-service a:focus-visible {
+    outline: none;
+  }
+  .c-service a:focus-visible::after {
+    outline: 3px solid var(--amber);
+    outline-offset: -3px;
+  }
+  .svc-name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+  }
+  tbody tr:not(.lead) .svc-name {
+    color: var(--on-board);
+  }
+  .lead .svc-name {
+    font-size: clamp(2rem, 1rem + 3.4vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--amber);
+  }
+  .lead .c-time {
+    font-size: var(--step-2);
+  }
+  @media (min-width: 52.01rem) {
+    .lead td,
+    .lead th {
+      padding-block: var(--space-5);
+    }
+  }
+  .svc-op {
+    font-size: var(--step--1);
+    color: var(--on-board-muted);
+  }
+  .c-dest {
+    color: var(--on-board-muted);
+    font-size: var(--step--1);
+    max-width: 44ch;
+  }
+  .plat {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.2em;
+    padding: 0.15em 0.5em;
+    background: var(--plate);
+    color: var(--on-plate);
+    border-radius: 2px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step--1);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .c-status {
+    white-space: nowrap;
+    text-align: right;
+  }
+  .c-status :global(.status) {
+    vertical-align: middle;
+  }
+  .c-status :global(.row-arrow) {
+    display: inline-block;
+    width: 1.1em;
+    height: 1.1em;
+    margin-left: var(--space-3);
+    vertical-align: middle;
+    color: var(--on-board-faint);
+    transition: transform 200ms var(--ease-out), color 200ms var(--ease-out);
+  }
+  tbody tr:hover :global(.row-arrow) {
+    color: var(--amber);
+    transform: translateX(3px);
+  }
+  thead .c-status {
+    text-align: right;
+  }
+
+  @media (max-width: 52rem) {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    tbody tr {
+      display: grid;
+      grid-template-columns: minmax(4.5ch, auto) 1fr auto;
+      grid-template-areas:
+        'time service status'
+        '. dest dest'
+        '. plat plat';
+      column-gap: var(--space-3);
+      padding: var(--space-4) var(--space-2);
+    }
+    td,
+    tbody th {
+      padding: 0;
+    }
+    .c-time { grid-area: time; font-size: var(--step-0); }
+    .c-service { grid-area: service; }
+    .c-status { grid-area: status; }
+    .c-status :global(.row-arrow) { display: none; }
+    .c-dest { grid-area: dest; margin-top: var(--space-2); }
+    .c-plat { grid-area: plat; margin-top: var(--space-2); }
+  }
+</style>

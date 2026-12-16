@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import PageSign from '../components/PageSign.astro';
+import Plate from '../components/Plate.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../site.config';
+---
+<Base
+  title="About Mohid Khanzada"
+  description="About Mohid Khanzada: forward deployed engineer and Software Engineering student at Monash University in Melbourne, building LLM systems, MCP integrations and developer tools."
+  type="profile"
+  breadcrumbs={[{ name: 'About', path: '/about/' }]}
+>
+  <PageSign title="About">
+    <p class="answer">
+      Mohid Khanzada (Muhammad Mohid Khanzada) is a forward deployed engineer and Software Engineering student at
+      Monash University in Melbourne, Australia. He builds LLM-powered systems for real clients, connecting tools like
+      Slack, Figma and ShipHero to language models through MCP servers and REST APIs.
+    </p>
+  </PageSign>
+
+  <Plate>
+    <div class="prose">
+      <h2>What I do</h2>
+      <p>
+        I work where business problems meet language models. At Appliers AI I ran discovery directly with clients, then
+        designed, built and shipped the system myself: a billing pipeline that reads freight sheets and Slack notes into
+        traceable invoices, a CRM that tracks projects from meeting notes, and MCP integrations that turned each client
+        platform into something an LLM workflow could use.
+      </p>
+      <p>
+        Before that, at Australian Red Cross Lifeblood, I owned the frontend of an internal LLM document-querying platform
+        and was among the first in the organisation to run Claude through AWS Bedrock. I also taught non-technical staff
+        to build their own automations.
+      </p>
+
+      <h2>How I work</h2>
+      <ul>
+        <li><strong>Discovery first.</strong> I talk to the people with the problem before I pick the stack.</li>
+        <li><strong>Verify, don't assume.</strong> I build tooling like <a href="/projects/tack/">tack</a> so AI-written code is checked, not trusted.</li>
+        <li><strong>Learn in public.</strong> This site's <a href="/lab/">SEO Lab</a> logs every experiment, including the ones that fail.</li>
+      </ul>
+
+      <h2>Education</h2>
+      <p>
+        Bachelor of Software Engineering at Monash University (2023–2027, WAM 77.17). VCE at Sirius College with an
+        ATAR of 96.80 and the Dux award.
+      </p>
+
+      <h2>Contact</h2>
+      <p>The fastest way to reach me is email. I'm also on GitHub and LinkedIn.</p>
+    </div>
+    <div class="contact">
+      <a class="plate-btn plate-btn--amber" href={`mailto:${SITE.email}`}><Icon name="mail" />{SITE.email}</a>
+      <a class="plate-btn dark" href={SITE.github} rel="me noopener"><Icon name="github" />GitHub</a>
+      <a class="plate-btn dark" href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />LinkedIn</a>
+    </div>
+  </Plate>
+</Base>
+
+<style>
+  .answer {
+    margin-top: var(--space-5);
+    max-width: 62ch;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--on-board);
+  }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .contact a {
+    text-transform: none;
+    letter-spacing: 0.01em;
+  }
+  .plate-btn.dark {
+    background: var(--board);
+    color: var(--plate);
+  }
+  .plate-btn.dark:hover {
+    background: var(--board-raised);
+  }
+  .contact .plate-btn--amber {
+    overflow-wrap: anywhere;
+  }
+</style>

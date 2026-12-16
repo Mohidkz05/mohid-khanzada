@@ -1,0 +1,298 @@
+---
+import Base from '../layouts/Base.astro';
+import Flap from '../components/Flap.astro';
+import Board from '../components/Board.astro';
+import StoppingPattern from '../components/StoppingPattern.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../site.config';
+import { ROLES } from '../data/experience';
+import { projectServices, roleServices, labServices } from '../lib/services';
+import { getCollection } from 'astro:content';
+import { formatDate } from '../lib/urls';
+
+const roles = roleServices();
+const projects = await projectServices();
+const departures = [roles[0], roles[1], ...projects.slice(0, 4), roles[2]];
+const lab = await labServices();
+const lead = ROLES[0];
+const writing = (await getCollection('writing')).sort((a, b) => +b.data.published - +a.data.published);
+
+const profilePage = {
+  '@type': 'ProfilePage',
+  '@id': new URL('/#profile', Astro.site).toString(),
+  url: new URL('/', Astro.site).toString(),
+  name: `${SITE.name}, ${SITE.role}`,
+  mainEntity: { '@id': new URL('/#person', Astro.site).toString() },
+};
+---
+<Base
+  title={`${SITE.name}: ${SITE.role} in Melbourne`}
+  description={SITE.description}
+  type="profile"
+  schema={[profilePage]}
+>
+  <section class="lead wrap">
+    <div class="lead-board">
+      <Flap as="h1" text={SITE.name} size="hero" animate class="lead-name" />
+      <p class="lead-role">{SITE.role}</p>
+      <p class="lead-line">
+        {SITE.tagline} LLM integrations through MCP servers and REST APIs, on Next.js, FastAPI, AWS and GCP.
+      </p>
+      <div class="lead-actions">
+        <a class="plate-btn plate-btn--amber" href={`mailto:${SITE.email}`}>
+          <Icon name="mail" />Board: email me
+        </a>
+        <a class="plate-btn" href={SITE.github} rel="me noopener"><Icon name="github" />GitHub</a>
+      </div>
+    </div>
+    <dl class="lead-facts">
+      <div><dt>Platform</dt><dd>{SITE.city}, Australia</dd></div>
+      <div><dt>Recent</dt><dd>Appliers AI · Lifeblood</dd></div>
+      <div><dt>Line</dt><dd>LLM systems · MCP · RAG</dd></div>
+      <div><dt>Study</dt><dd>Software Eng., Monash</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap block" aria-labelledby="departures">
+    <div class="block-head">
+      <h2 class="sign" id="departures">Departures</h2>
+      <a class="more" href="/projects/">All projects<Icon name="arrow-right" /></a>
+    </div>
+    <Board caption="Recent roles and projects" services={departures} timeLabel="Year" featured />
+  </section>
+
+  <section class="wrap block pattern-block" aria-labelledby="pattern">
+    <div class="pattern-intro">
+      <h2 class="pattern-svc" id="pattern"><span class="visually-hidden">Stopping pattern: </span>{lead.org}</h2>
+      <p class="pattern-meta">Stopping pattern · {lead.title} · {lead.start} – {lead.end}</p>
+      <a class="more" href="/work/">All roles<Icon name="arrow-right" /></a>
+    </div>
+    <StoppingPattern stops={lead.stops} terminus="Delivered to clients" />
+  </section>
+
+  <section class="wrap block" aria-labelledby="lab">
+    <div class="block-head">
+      <h2 class="sign" id="lab">SEO Lab</h2>
+      <a class="more" href="/lab/">Lab board<Icon name="arrow-right" /></a>
+    </div>
+    <p class="block-lede">
+      This site is also my SEO lab. Every experiment is logged with a hypothesis, a metric and a date,
+      and failed ones stay on the board marked cancelled.
+    </p>
+    <Board caption="SEO experiments" services={lab} timeLabel="Departs" />
+  </section>
+
+  {writing.length > 0 && (
+    <section class="wrap block" aria-labelledby="writing">
+      <div class="block-head">
+        <h2 class="sign" id="writing">Latest writing</h2>
+        <a class="more" href="/writing/">All writing<Icon name="arrow-right" /></a>
+      </div>
+      <ul class="notices">
+        {writing.slice(0, 3).map((w) => (
+          <li>
+            <a href={`/writing/${w.id}/`}>
+              <time datetime={w.data.published.toISOString()}>{formatDate(w.data.published)}</time>
+              <span class="notice-title">{w.data.title}</span>
+              <span class="notice-desc">{w.data.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>
+
+<style>
+  .lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: var(--space-7);
+    align-items: end;
+    padding-block: var(--space-6) var(--space-5);
+  }
+  .lead-role {
+    margin-top: var(--space-6);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-1);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--amber);
+  }
+  .lead-line {
+    margin-top: var(--space-2);
+    max-width: 58ch;
+    font-size: var(--step-1);
+    line-height: 1.45;
+    color: var(--on-board-muted);
+  }
+  .lead-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+  .lead-facts {
+    margin: 0;
+    display: grid;
+    gap: 0;
+    border-top: 2px solid var(--board-rule-strong);
+  }
+  .lead-facts div {
+    display: grid;
+    gap: 0.1em;
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--board-rule);
+  }
+  .lead-facts dt {
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--on-board-faint);
+  }
+  .lead-facts dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-1);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .block {
+    margin-top: var(--space-8);
+  }
+  .lead + .block {
+    margin-top: var(--space-4);
+  }
+  .block-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+  .block-lede {
+    max-width: 62ch;
+    margin-bottom: var(--space-5);
+    color: var(--on-board-muted);
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--amber);
+    white-space: nowrap;
+  }
+  .more :global(svg) {
+    width: 1.1em;
+    height: 1.1em;
+    transition: transform 200ms var(--ease-out);
+  }
+  .more:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  /* The stopping pattern sits on a cream plate, the board's reading surface. */
+  .pattern-block {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    gap: var(--space-7);
+    padding: var(--space-7) clamp(var(--space-5), 4vw, var(--space-8));
+    background: var(--plate);
+    color: var(--on-plate);
+    border-radius: var(--radius-plate);
+    box-shadow: 0 2px 0 rgb(0 0 0 / 0.3), 0 24px 48px -24px rgb(0 0 0 / 0.7);
+  }
+  .pattern-block :global(.pattern) {
+    --line: var(--on-plate);
+    --dot-fill: var(--plate);
+    --text: var(--on-plate);
+  }
+  .pattern-svc {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-3);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .pattern-meta {
+    margin-top: var(--space-2);
+    color: var(--on-plate-muted);
+  }
+  .pattern-intro .more {
+    margin-top: var(--space-4);
+    color: var(--on-plate);
+  }
+
+  .notices {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--board-rule-strong);
+  }
+  .notices li {
+    border-bottom: 1px solid var(--board-rule);
+  }
+  .notices a {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 0.2em var(--space-5);
+    padding: var(--space-4) var(--space-3);
+    text-decoration: none;
+    transition: background-color 200ms var(--ease-out);
+  }
+  .notices a:hover {
+    background: var(--board-raised);
+  }
+  .notices time {
+    grid-row: span 2;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--amber);
+    text-transform: uppercase;
+  }
+  .notice-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-1);
+    text-transform: uppercase;
+  }
+  .notice-desc {
+    color: var(--on-board-muted);
+    font-size: var(--step--1);
+    max-width: 70ch;
+  }
+
+  @media (max-width: 60rem) {
+    .lead {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+    .lead-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-5);
+    }
+    .pattern-block {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+  }
+  @media (max-width: 36rem) {
+    .notices a {
+      grid-template-columns: 1fr;
+    }
+    .notices time {
+      grid-row: auto;
+    }
+  }
+</style>

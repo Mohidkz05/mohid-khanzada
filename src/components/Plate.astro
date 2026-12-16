@@ -1,0 +1,27 @@
+---
+// The cream route plate: the reading surface for long-form content.
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+<div class:list={['plate', 'wrap', cls]}>
+  <slot />
+</div>
+
+<style>
+  .plate {
+    padding: clamp(var(--space-5), 5vw, var(--space-8));
+    background: var(--plate);
+    color: var(--on-plate);
+    border-radius: var(--radius-plate);
+    box-shadow: 0 2px 0 rgb(0 0 0 / 0.3), 0 24px 48px -24px rgb(0 0 0 / 0.7);
+  }
+  .plate ::selection {
+    background: var(--board);
+    color: var(--plate);
+  }
+  .plate :focus-visible {
+    outline-color: var(--board);
+  }
+</style>

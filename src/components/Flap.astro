@@ -1,0 +1,119 @@
+---
+// Split-flap characters. The real text is always in the DOM for crawlers
+// and assistive tech; the tiles are presentation. Animation runs once on
+// load from an already-legible state and never under reduced motion.
+interface Props {
+  text: string;
+  as?: 'h1' | 'p' | 'span' | 'div';
+  size?: 'hero' | 'row';
+  animate?: boolean;
+  class?: string;
+}
+const { text, as: Tag = 'span', size = 'row', animate = false, class: cls } = Astro.props;
+const words = text.toUpperCase().split(' ');
+---
+<Tag class:list={['flap', `flap--${size}`, cls]} data-flap={animate ? '' : undefined}>
+  <span class="visually-hidden">{text}</span>
+  <span class="flap-words" aria-hidden="true">
+    {words.map((word) => (
+      <span class="flap-word">
+        {[...word].map((ch) => <span class="flap-tile" data-ch={ch}>{ch}</span>)}
+      </span>
+    ))}
+  </span>
+</Tag>
+
+<style>
+  .flap {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+  .flap-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.22em 0.38em;
+  }
+  .flap-word {
+    display: inline-flex;
+    gap: 0.06em;
+  }
+  .flap-tile {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 0.74em;
+    height: 1.12em;
+    padding-top: 0.04em;
+    background: linear-gradient(to bottom, var(--flap-top) 0 50%, var(--flap) 50% 100%);
+    color: var(--flap-ink);
+    border-radius: var(--radius-tile);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.06),
+      0 1px 0 rgb(0 0 0 / 0.5),
+      0 0.08em 0.18em rgb(0 0 0 / 0.35);
+  }
+  /* The hinge line across every flap. */
+  .flap-tile::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: max(1px, 0.035em);
+    background: var(--flap-hinge);
+    opacity: 0.85;
+  }
+  .flap--hero {
+    --flap-ink: var(--amber);
+    font-size: clamp(2.6rem, 1rem + 6.4vw, 6rem);
+  }
+  .flap--row {
+    font-size: 1.1em;
+  }
+  .flap-tile.is-flipping {
+    color: color-mix(in srgb, var(--flap-ink) 55%, var(--on-board));
+  }
+</style>
+
+<script>
+  const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function run(el: HTMLElement) {
+    const tiles = [...el.querySelectorAll<HTMLElement>('.flap-tile')];
+    const start = performance.now();
+    const plan = tiles.map((tile, i) => ({
+      tile,
+      final: tile.dataset.ch ?? '',
+      // Left-to-right settle, like a board updating a row.
+      settleAt: 260 + i * 55 + Math.random() * 120,
+    }));
+    let last = 0;
+    function frame(now: number) {
+      const t = now - start;
+      // Flaps change about every 55ms, the cadence of a real mechanism.
+      const tick = now - last > 55;
+      if (tick) last = now;
+      let pending = 0;
+      for (const p of plan) {
+        if (t >= p.settleAt) {
+          if (p.tile.textContent !== p.final) p.tile.textContent = p.final;
+          p.tile.classList.remove('is-flipping');
+          continue;
+        }
+        pending++;
+        if (tick) {
+          p.tile.textContent = CHARS[Math.floor(Math.random() * CHARS.length)];
+          p.tile.classList.add('is-flipping');
+        }
+      }
+      if (pending) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  if (!reduce) {
+    document.querySelectorAll<HTMLElement>('[data-flap]').forEach(run);
+  }
+</script>

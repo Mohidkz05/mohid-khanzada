@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T20:01:24.159911+00:00",
+  "title": "Design System: Mohid Khanzada",
+  "extensions": {
+    "colorMeta": {
+      "board": {
+        "role": "neutral",
+        "displayName": "Enamel Navy",
+        "canonical": "oklch(23.4% 0.061 259.5)",
+        "tonalRamp": [
+          "#071429",
+          "#0b1d3a",
+          "#12284b",
+          "#233d66",
+          "#34548a",
+          "#8292ad",
+          "#a9b6cc",
+          "#f4f1e8"
+        ]
+      },
+      "board-deep": {
+        "role": "neutral",
+        "displayName": "Deep Enamel",
+        "canonical": "oklch(19.3% 0.047 259.2)",
+        "tonalRamp": [
+          "#071429",
+          "#0b1d3a",
+          "#12284b",
+          "#233d66",
+          "#34548a",
+          "#8292ad",
+          "#a9b6cc",
+          "#f4f1e8"
+        ]
+      },
+      "board-raised": {
+        "role": "neutral",
+        "displayName": "Raised Enamel",
+        "canonical": "oklch(28.0% 0.071 259.3)",
+        "tonalRamp": [
+          "#071429",
+          "#0b1d3a",
+          "#12284b",
+          "#233d66",
+          "#34548a",
+          "#8292ad",
+          "#a9b6cc",
+          "#f4f1e8"
+        ]
+      },
+      "board-rule": {
+        "role": "neutral",
+        "displayName": "Board Rule",
+        "canonical": "oklch(36.1% 0.078 259.2)",
+        "tonalRamp": [
+          "#071429",
+          "#0b1d3a",
+          "#12284b",
+          "#233d66",
+          "#34548a",
+          "#8292ad",
+          "#a9b6cc",
+          "#f4f1e8"
+        ]
+      },
+      "board-rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "oklch(44.8% 0.097 260.3)",
+        "tonalRamp": [
+          "#071429",
+          "#0b1d3a",
+          "#12284b",
+          "#233d66",
+          "#34548a",
+          "#8292ad",
+          "#a9b6cc",
+          "#f4f1e8"
+        ]
+      },
+      "on-board": {
+        "role": "neutral",
+        "displayName": "Board Cream",
+        "canonical": "oklch(95.8% 0.012 91.5)",
+        "tonalRamp": [
+          "#071429",
+          "#0b1d3a",
+          "#12284b",
+          "#233d66",
+          "#34548a",
+          "#8292ad",
+          "#a9b6cc",
+          "#f4f1e8"
+        ]
+      },
+      "on-board-muted": {
+        "role": "neutral",
+        "displayName": "Faded Cream",
+        "canonical": "oklch(77.3% 0.035 261.0)",
+        "tonalRamp": [
+          "#071429",
+          "#0b1d3a",
+          "#12284b",
+          "#233d66",
+          "#34548a",
+          "#8292ad",
+          "#a9b6cc",
+          "#f4f1e8"
+        ]
+      },
+      "on-board-faint": {
+        "role": "neutral",
+        "displayName": "Ghost Cream",
+        "canonical": "oklch(65.7% 0.044 260.9)",
+        "tonalRamp": [
+          "#071429",
+          "#0b1d3a",
+          "#12284b",
+          "#233d66",
+          "#34548a",
+          "#8292ad",
+          "#a9b6cc",
+          "#f4f1e8"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Route Plate",
+        "canonical": "oklch(95.8% 0.012 91.5)",
+        "tonalRamp": [
+          "#0d0b06",
+          "#27251e",
+          "#44423b",
+          "#646159",
+          "#85827a",
+          "#a8a59c",
+          "#ccc9c0",
+          "#f1eee5"
+        ]
+      },
+      "plate-rule": {
+        "role": "neutral",
+        "displayName": "Plate Rule",
+        "canonical": "oklch(86.4% 0.023 89.8)",
+        "tonalRamp": [
+          "#0f0b02",
+          "#292518",
+          "#474234",
+          "#666153",
+          "#888273",
+          "#aaa595",
+          "#cfc9b9",
+          "#f4eede"
+        ]
+      },
+      "on-plate": {
+        "role": "neutral",
+        "displayName": "Plate Navy",
+        "canonical": "oklch(23.4% 0.061 259.5)",
+        "tonalRamp": [
+          "#000924",
+          "#122542",
+          "#2e4262",
+          "#4d6284",
+          "#6d83a7",
+          "#8fa6cc",
+          "#b2cbf2",
+          "#d7f0ff"
+        ]
+      },
+      "on-plate-muted": {
+        "role": "neutral",
+        "displayName": "Plate Slate",
+        "canonical": "oklch(43.8% 0.045 263.2)",
+        "tonalRamp": [
+          "#030a1e",
+          "#19253b",
+          "#35425a",
+          "#54617b",
+          "#74839e",
+          "#97a5c2",
+          "#bacae7",
+          "#dfefff"
+        ]
+      },
+      "amber": {
+        "role": "primary",
+        "displayName": "Board Amber",
+        "canonical": "oklch(81.1% 0.166 85.0)",
+        "tonalRamp": [
+          "#200000",
+          "#3f1b00",
+          "#5f3a00",
+          "#805a00",
+          "#a37b11",
+          "#c79f41",
+          "#edc368",
+          "#ffe98d"
+        ]
+      },
+      "amber-deep": {
+        "role": "primary",
+        "displayName": "Plate Amber Ink",
+        "canonical": "oklch(52.8% 0.109 82.4)",
+        "tonalRamp": [
+          "#1f0000",
+          "#3e1b00",
+          "#5e3a00",
+          "#7f5a00",
+          "#a27b28",
+          "#c79e4f",
+          "#ecc373",
+          "#ffe898"
+        ]
+      },
+      "signal-run": {
+        "role": "status",
+        "displayName": "Running Green",
+        "canonical": "oklch(74.3% 0.129 156.7)",
+        "tonalRamp": [
+          "#001600",
+          "#003407",
+          "#005325",
+          "#007544",
+          "#369764",
+          "#5dbb86",
+          "#83e1a9",
+          "#a8ffce"
+        ]
+      },
+      "signal-cancel": {
+        "role": "status",
+        "displayName": "Cancelled Red",
+        "canonical": "oklch(70.8% 0.186 31.7)",
+        "tonalRamp": [
+          "#2d0000",
+          "#510000",
+          "#752013",
+          "#994333",
+          "#bf6454",
+          "#e68775",
+          "#ffab98",
+          "#ffd0bc"
+        ]
+      },
+      "signal-sched": {
+        "role": "status",
+        "displayName": "Scheduled Slate",
+        "canonical": "oklch(77.3% 0.035 261.0)",
+        "tonalRamp": [
+          "#040b1a",
+          "#1b2536",
+          "#384255",
+          "#566275",
+          "#778398",
+          "#99a6bb",
+          "#bdcae0",
+          "#e2efff"
+        ]
+      },
+      "flap": {
+        "role": "neutral",
+        "displayName": "Flap Black",
+        "canonical": "oklch(16.7% 0.019 259.7)",
+        "tonalRamp": [
+          "#070b13",
+          "#20252e",
+          "#3c424c",
+          "#5b626c",
+          "#7c838e",
+          "#9ea6b1",
+          "#c2cad6",
+          "#e7effb"
+        ]
+      },
+      "flap-hinge": {
+        "role": "neutral",
+        "displayName": "Hinge",
+        "canonical": "oklch(0.0% 0.000 0.0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Split-flap Display",
+        "purpose": "The owner's name in split-flap tiles, home only."
+      },
+      "headline": {
+        "displayName": "Page Sign",
+        "purpose": "The h1 at the top of each inner page."
+      },
+      "title": {
+        "displayName": "Section Sign",
+        "purpose": "Section signs: DEPARTURES, SEO LAB, INFORMATION."
+      },
+      "service": {
+        "displayName": "Service",
+        "purpose": "Service names, times, fact values, plate buttons."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose and ledes; 1.7 line height on plates, 68ch cap."
+      },
+      "label": {
+        "displayName": "Board Label",
+        "purpose": "Column headings, nav, fact labels, clock place."
+      }
+    },
+    "shadows": [
+      {
+        "name": "plate",
+        "value": "0 2px 0 rgb(0 0 0 / 0.3), 0 24px 48px -24px rgb(0 0 0 / 0.7)",
+        "purpose": "Route plates laid on the board."
+      },
+      {
+        "name": "plate-button",
+        "value": "0 1px 0 rgb(0 0 0 / 0.35), 0 6px 14px -6px rgb(0 0 0 / 0.6)",
+        "purpose": "Plate buttons."
+      },
+      {
+        "name": "flap-tile",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 0 rgb(0 0 0 / 0.5), 0 0.08em 0.18em rgb(0 0 0 / 0.35)",
+        "purpose": "Split-flap characters only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single easing for all state transitions."
+      },
+      {
+        "name": "link-underline",
+        "value": "160ms",
+        "purpose": "Link underline and colour changes."
+      },
+      {
+        "name": "plate-press",
+        "value": "180ms",
+        "purpose": "Plate button lift (-1px) and press (+1px)."
+      },
+      {
+        "name": "row-lift",
+        "value": "200ms",
+        "purpose": "Row tone lift and arrow nudge (3px)."
+      },
+      {
+        "name": "flap-cadence",
+        "value": "55ms per flip, settle 260ms + 55ms per tile",
+        "purpose": "One-shot split-flap settle on load, left to right; off under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "40rem",
+        "purpose": "Nav fade-scroll, mark collapses to MK plate, single-column footer."
+      },
+      {
+        "name": "board-stack",
+        "value": "52rem",
+        "purpose": "Boards drop the header row and stack each row as a grid."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Plate Button",
+      "kind": "button",
+      "refersTo": "plate-button-amber",
+      "description": "The single main action per view (email), an amber enamel plate.",
+      "html": "<a class=\"ds-plate-btn ds-plate-btn--amber\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\"/><path d=\"m3 6 9 7 9-7\"/></svg>Board: email me</a>",
+      "css": ".ds-plate-btn{display:inline-flex;align-items:center;gap:var(--space-2);min-height:48px;padding:0 var(--space-5);border-radius:var(--radius-plate);font-family:var(--font-display);font-size:var(--step-1);font-weight:600;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;background:var(--plate);color:var(--on-plate);box-shadow:0 1px 0 rgb(0 0 0 / .35),0 6px 14px -6px rgb(0 0 0 / .6);transition:transform 180ms var(--ease-out),background-color 180ms var(--ease-out)}.ds-plate-btn svg{width:1.1em;height:1.1em;flex:none}.ds-plate-btn:hover{transform:translateY(-1px)}.ds-plate-btn:active{transform:translateY(1px)}.ds-plate-btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}.ds-plate-btn--amber{background:var(--amber);color:var(--board-deep)}"
+    },
+    {
+      "name": "Cream Plate Button",
+      "kind": "button",
+      "refersTo": "plate-button",
+      "description": "Secondary action, a cream enamel plate.",
+      "html": "<a class=\"ds-plate-btn\" href=\"#\">GitHub</a>",
+      "css": ".ds-plate-btn{display:inline-flex;align-items:center;gap:var(--space-2);min-height:48px;padding:0 var(--space-5);border-radius:var(--radius-plate);font-family:var(--font-display);font-size:var(--step-1);font-weight:600;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;background:var(--plate);color:var(--on-plate);box-shadow:0 1px 0 rgb(0 0 0 / .35),0 6px 14px -6px rgb(0 0 0 / .6);transition:transform 180ms var(--ease-out)}.ds-plate-btn:hover{transform:translateY(-1px)}.ds-plate-btn:active{transform:translateY(1px)}.ds-plate-btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}"
+    },
+    {
+      "name": "Platform Nav",
+      "kind": "nav",
+      "refersTo": "platform-nav-link",
+      "description": "Ruled row of uppercase platform links; the current page carries a 4px amber bar.",
+      "html": "<nav class=\"ds-platforms\" aria-label=\"Main\"><a href=\"#\" aria-current=\"page\">Departures</a><a href=\"#\">Work</a><a href=\"#\">Projects</a><a href=\"#\">SEO Lab</a></nav>",
+      "css": ".ds-platforms{display:flex;gap:var(--space-1);background:var(--board-deep);border-top:1px solid var(--board-rule);border-bottom:1px solid var(--board-rule)}.ds-platforms a{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:0 var(--space-3);font-family:var(--font-display);font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--on-board-muted)}.ds-platforms a:hover,.ds-platforms a[aria-current=page]{color:var(--on-board)}.ds-platforms a[aria-current=page]::after{content:'';position:absolute;left:var(--space-3);right:var(--space-3);bottom:0;height:4px;background:var(--amber)}.ds-platforms a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}"
+    },
+    {
+      "name": "Platform Plate",
+      "kind": "chip",
+      "refersTo": "platform-plate",
+      "description": "Small cream plate naming a service's category.",
+      "html": "<span class=\"ds-plat\">Work</span> <span class=\"ds-plat\">AI</span> <span class=\"ds-plat\">Lab</span>",
+      "css": ".ds-plat{display:inline-grid;place-items:center;min-width:2.2em;padding:.15em .5em;background:var(--plate);color:var(--on-plate);border-radius:2px;font-family:var(--font-display);font-weight:600;font-size:var(--step--1);letter-spacing:.06em;text-transform:uppercase}"
+    },
+    {
+      "name": "Status Marks",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Glyph plus word for each service state; colour is the third channel.",
+      "html": "<span class=\"ds-status ds-status--arrived\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"1.5\" width=\"13\" height=\"13\" fill=\"currentColor\"/><path d=\"m4.5 8.2 2.3 2.3 4.7-5\" fill=\"none\" stroke=\"#0b1d3a\" stroke-width=\"2\" stroke-linecap=\"square\"/></svg>Arrived</span> <span class=\"ds-status ds-status--running\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"8\" cy=\"8\" r=\"3.5\" fill=\"currentColor\"/></svg>Running</span> <span class=\"ds-status ds-status--scheduled\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"2.5 2\"/></svg>Scheduled</span> <span class=\"ds-status ds-status--cancelled\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m3 3 10 10M13 3 3 13\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"square\"/></svg><s>Cancelled</s></span>",
+      "css": ".ds-status{display:inline-flex;align-items:center;gap:.45em;margin-right:1em;font-family:var(--font-display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--board);padding:.25em}.ds-status svg{width:.95em;height:.95em}.ds-status--arrived{color:var(--on-board)}.ds-status--running{color:var(--signal-run)}.ds-status--scheduled{color:var(--signal-sched)}.ds-status--cancelled{color:var(--signal-cancel)}.ds-status s{text-decoration-thickness:2px}"
+    },
+    {
+      "name": "Board Row",
+      "kind": "custom",
+      "refersTo": "board-row",
+      "description": "One service on a departures board: time, service, destination, platform, status. Whole row is the link.",
+      "html": "<table class=\"ds-board\"><tbody><tr><td class=\"ds-time\">2026</td><th scope=\"row\"><a href=\"#\"><span class=\"ds-svc\">Tack</span><span class=\"ds-op\">Python · Claude Code · CI</span></a></th><td class=\"ds-dest\">A stack-agnostic harness that checks AI coding agents did the work.</td><td><span class=\"ds-plat\">Tools</span></td></tr></tbody></table>",
+      "css": ".ds-board{width:100%;border-collapse:collapse;border-top:2px solid var(--board-rule-strong)}.ds-board tr{position:relative;border-bottom:1px solid var(--board-rule);transition:background-color 200ms var(--ease-out)}.ds-board tr:hover,.ds-board tr:focus-within{background:var(--board-raised)}.ds-board td,.ds-board th{padding:var(--space-4) var(--space-3);text-align:left;vertical-align:baseline;font-weight:400}.ds-time{font-family:var(--font-display);font-size:var(--step-1);font-weight:600;color:var(--amber)}.ds-board a{display:flex;flex-direction:column;text-decoration:none;color:var(--on-board)}.ds-board a::after{content:'';position:absolute;inset:0}.ds-board a:focus-visible{outline:none}.ds-board a:focus-visible::after{outline:3px solid var(--amber);outline-offset:-3px}.ds-svc{font-family:var(--font-display);font-size:var(--step-1);font-weight:600;text-transform:uppercase;letter-spacing:.02em;line-height:1.15}.ds-op,.ds-dest{font-size:var(--step--1);color:var(--on-board-muted)}.ds-plat{display:inline-grid;place-items:center;min-width:2.2em;padding:.15em .5em;background:var(--plate);color:var(--on-plate);border-radius:2px;font-family:var(--font-display);font-weight:600;font-size:var(--step--1);letter-spacing:.06em;text-transform:uppercase}"
+    },
+    {
+      "name": "Split-flap Name",
+      "kind": "custom",
+      "refersTo": "flap-tile",
+      "description": "The owner's name in amber split-flap tiles; once per site.",
+      "html": "<p class=\"ds-flap\" aria-label=\"Mohid\"><span aria-hidden=\"true\">M</span><span aria-hidden=\"true\">O</span><span aria-hidden=\"true\">H</span><span aria-hidden=\"true\">I</span><span aria-hidden=\"true\">D</span></p>",
+      "css": ".ds-flap{display:flex;gap:.06em;margin:0;font-family:var(--font-display);font-weight:600;font-size:4rem;line-height:1}.ds-flap span{position:relative;display:inline-grid;place-items:center;width:.74em;height:1.12em;padding-top:.04em;background:linear-gradient(to bottom,#131a26 0 50%,var(--flap) 50% 100%);color:var(--amber);border-radius:var(--radius-tile);box-shadow:inset 0 1px 0 rgb(255 255 255 / .06),0 1px 0 rgb(0 0 0 / .5),0 .08em .18em rgb(0 0 0 / .35)}.ds-flap span::after{content:'';position:absolute;inset:50% 0 auto;height:max(1px,.035em);background:var(--flap-hinge);opacity:.85}"
+    },
+    {
+      "name": "Route Plate with Stopping Pattern",
+      "kind": "card",
+      "refersTo": "route-plate",
+      "description": "Cream reading surface; outcomes set as stations on a line ending at a filled terminus.",
+      "html": "<div class=\"ds-plate\"><ol class=\"ds-pattern\"><li>Ran discovery directly with 3 clients.</li><li>Designed and shipped a monthly billing system.</li><li class=\"ds-terminus\">Delivered to clients</li></ol></div>",
+      "css": ".ds-plate{padding:var(--space-6);background:var(--plate);color:var(--on-plate);border-radius:var(--radius-plate);box-shadow:0 2px 0 rgb(0 0 0 / .3),0 24px 48px -24px rgb(0 0 0 / .7)}.ds-pattern{list-style:none;margin:0;padding:0}.ds-pattern li{position:relative;padding:0 0 var(--space-5) 2.25rem}.ds-pattern li::before{content:'';position:absolute;left:.56rem;top:.75em;bottom:-.75em;width:4px;background:var(--on-plate)}.ds-pattern li:last-child{padding-bottom:0}.ds-pattern li:last-child::before{display:none}.ds-pattern li::after{content:'';position:absolute;left:.25rem;top:.42em;width:.65rem;height:.65rem;border:3px solid var(--on-plate);background:var(--plate);border-radius:50%}.ds-terminus{font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:.04em}.ds-pattern .ds-terminus::after{background:var(--on-plate)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Departure Board",
+    "overview": "The whole site is a station's departures board. Roles, projects, experiments and posts are services: each has a time, a name, a destination line, a platform plate and a status. The page ground is enamelled navy; long reading happens on cream route plates laid onto it; amber is the board's lit character, used for times, the lead service, the owner's name in split-flap tiles and the few actions that move you on. Type is condensed, uppercase and signage-tight for everything that labels; body copy drops to a plain humanist sans so it can be read for paragraphs.\n\nDensity is that of a real board: ruled rows, tabular numerals, no cards, no hero photography, no timeline graphics. Hierarchy comes from billing, not decoration. The first row of a board can be billed at lead size, and the name at the top of the home page is set roughly three times larger than anything else. Everything else holds to the same row grammar so the eye learns it once and scans.\n\nMotion is mechanical and rare. The hero flap tiles settle once on load, left to right at a roughly 55ms flip cadence, from an already legible state; rows lift to a raised navy on hover and their arrow nudges 3px. Under reduced motion nothing moves.",
+    "keyCharacteristics": [
+      "Dark enamel ground (navy), cream plates for reading, amber for signal.",
+      "Barlow Condensed uppercase for every label, sign and service name; Barlow for prose.",
+      "Content is set as ruled board rows (Time / Service / Destination / Platform / Status), not cards.",
+      "Status is a glyph plus a word; colour is the third channel, never the only one.",
+      "Square-shouldered geometry: 2-4px corners, 4px line weights, square icon caps.",
+      "Tabular numerals site-wide."
+    ],
+    "rules": [
+      {
+        "name": "The Lit Character Rule",
+        "body": "Amber marks what is live or actionable: times, the lead service, the name, the primary action, focus. It never fills a section, a card or a large surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Surfaces Rule",
+        "body": "There are exactly two grounds: navy board and cream plate. Anything that needs long reading goes on a plate; everything that is scanned stays on the board. No third surface colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Glyph First Rule",
+        "body": "Every status is a 16px glyph (filled square with tick, ringed dot, dashed circle, cross) plus an uppercase word. Colour is the third channel. A board must read correctly in greyscale.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signage Case Rule",
+        "body": "Anything that labels, names or navigates is Barlow Condensed uppercase. Anything read as a sentence is Barlow sentence case. Never set a paragraph in the condensed face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "`font-variant-numeric: tabular-nums` is on the body. Times and dates must align down a column like a board.",
+        "section": "typography"
+      },
+      {
+        "name": "The Objects Cast, The Board Doesn't Rule",
+        "body": "Only physical objects (plates, plate buttons, flap tiles) have shadows. Rows, signs, lists and the masthead are flat and separated by rules and tone.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set new content types as board rows with a time, service, destination, platform plate and status before reaching for any other layout.",
+      "Do put anything meant to be read for more than a few lines on a cream route plate, with prose capped at 68ch.",
+      "Do pair every status with its glyph and word; use the plate variant of the status inks on cream.",
+      "Do bill importance by size within the row grammar (lead row, flap name) rather than by adding new containers.",
+      "Do keep amber for live and actionable things: times, lead service, primary action, current page, focus.",
+      "Do use the token names (`--board`, `--plate`, `--amber`, `--step-*`, `--space-*`) and keep 44px minimum targets.",
+      "Do keep motion mechanical and one-shot, and gate it behind `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "Don't use a hero image, a card grid or a vertical timeline for roles and projects; the board and stopping pattern replace all three.",
+      "Don't carry status by colour alone, or colour arrived/shipped green.",
+      "Don't fill sections or large surfaces with amber, or introduce a third ground colour.",
+      "Don't set paragraphs in Barlow Condensed or uppercase.",
+      "Don't add shadows to rows, signs or lists; only plates, plate buttons and flap tiles cast.",
+      "Don't round corners past 4px or use pill shapes; circles are reserved for stations and status glyphs.",
+      "Don't put Board Amber text on cream; use Plate Amber Ink (`amber-deep`) there."
+    ]
+  }
+}

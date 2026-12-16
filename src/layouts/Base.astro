@@ -1,0 +1,317 @@
+---
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow-condensed/500.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '../styles/global.css';
+import cond600 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2?url';
+import cond700 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url';
+import body400 from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
+import Clock from '../components/Clock.astro';
+import Icon from '../components/Icon.astro';
+import { NAV, SITE } from '../site.config';
+import { ogKey } from '../lib/urls';
+import { personSchema, websiteSchema, breadcrumbSchema } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Extra JSON-LD nodes for this page, merged into one @graph. */
+  schema?: Record<string, unknown>[];
+  breadcrumbs?: { name: string; path: string }[];
+  type?: 'website' | 'article' | 'profile';
+  published?: Date;
+  modified?: Date;
+  noindex?: boolean;
+  ogPath?: string;
+}
+
+const {
+  title,
+  description,
+  schema = [],
+  breadcrumbs,
+  type = 'website',
+  published,
+  modified,
+  noindex = false,
+  ogPath,
+} = Astro.props;
+
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).toString();
+const fullTitle = Astro.url.pathname === '/' ? title : `${title} | ${SITE.name}`;
+const ogImage = new URL(`/og/${ogPath ?? ogKey(Astro.url.pathname)}.png`, site).toString();
+
+const graph = [
+  personSchema(site),
+  websiteSchema(site),
+  ...(breadcrumbs ? [breadcrumbSchema(site, [{ name: 'Home', path: '/' }, ...breadcrumbs])] : []),
+  ...schema,
+];
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="author" content={SITE.name} />
+    <meta name="theme-color" content="#0b1d3a" />
+    <link rel="preload" href={cond600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={cond700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={body400} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name}: writing and SEO lab`} href="/rss.xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${title}: ${SITE.name}`} />
+    {type === 'profile' && <meta property="profile:first_name" content="Mohid" />}
+    {type === 'profile' && <meta property="profile:last_name" content="Khanzada" />}
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={jsonLd} />
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <Fragment set:html={`<!--
+THESIS: A forward deployed engineer's portfolio as a live departures board: roles, projects and SEO experiments are dated services with a status. Refuses the hero, card grid and timeline dev-portfolio template.
+OWN-WORLD: Enamelled navy board, cream route plates for reading, amber split-flap characters, platform plates, stopping-pattern lines. Status is a glyph plus a word (arrived, running, scheduled, cancelled), never colour alone.
+STORY: A recruiter sees who he is, the next three services (Appliers AI, Lifeblood, riches-to-rags) and how to board (email). Then work stopping patterns, projects, and a lab board that proves SEO practice with dated entries.
+FIRST VIEWPORT: Board strip with clock. His name in split-flap tiles at hero scale, three times the size of anything else. Role line, Board and GitHub plate buttons, then the first departures rows.
+FORM: Departure Board, 4th on the ordered list, seed 4b26b649.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->`} />
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <a class="mark" href="/">
+          <span class="mark-plate" aria-hidden="true">MK</span>
+          <span class="mark-name">{SITE.name}</span>
+        </a>
+        <Clock />
+      </div>
+      <nav class="platforms" aria-label="Main">
+        <ul class="wrap">
+          {NAV.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="info">
+      <div class="wrap info-inner">
+        <div class="info-board">
+          <h2 class="sign">Information</h2>
+          <p>
+            {SITE.name} is a {SITE.role.toLowerCase()} in {SITE.city}, studying Software Engineering at Monash University.
+            Open to AI and forward deployed engineering roles.
+          </p>
+        </div>
+        <ul class="info-links">
+          <li><a href={`mailto:${SITE.email}`}><Icon name="mail" />{SITE.email}</a></li>
+          <li><a href={SITE.github} rel="me noopener"><Icon name="github" />GitHub</a></li>
+          <li><a href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />LinkedIn</a></li>
+          <li><a href="/rss.xml"><Icon name="rss" />RSS feed</a></li>
+        </ul>
+      </div>
+      <div class="wrap info-base">
+        <span>Static HTML, built with Astro. No trackers beyond privacy-friendly page counts.</span>
+        <a href="/sitemap-index.xml">Sitemap</a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .masthead {
+    background: var(--board-deep);
+    border-bottom: 1px solid var(--board-rule);
+  }
+  .masthead-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 4rem;
+  }
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .mark-plate {
+    display: inline-grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    background: var(--amber);
+    color: var(--board-deep);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    border-radius: var(--radius-plate);
+  }
+  .mark-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-1);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .platforms {
+    border-top: 1px solid var(--board-rule);
+  }
+  .platforms ul {
+    display: flex;
+    gap: var(--space-1);
+    margin-block: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .platforms a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 var(--space-3);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--step-0);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--on-board-muted);
+    white-space: nowrap;
+  }
+  .platforms a:hover {
+    color: var(--on-board);
+  }
+  .platforms a[aria-current='page'] {
+    color: var(--on-board);
+  }
+  .platforms a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: 0;
+    height: 4px;
+    background: var(--amber);
+  }
+  @media (max-width: 40rem) {
+    /* Hint that the platform row scrolls sideways. */
+    .platforms ul {
+      mask-image: linear-gradient(to right, #000 80%, transparent);
+      padding-right: var(--space-6);
+    }
+  }
+  .platforms li:first-child a {
+    padding-left: 0;
+  }
+  .platforms li:first-child a::after {
+    left: 0;
+  }
+
+  .info {
+    margin-top: var(--space-9);
+    background: var(--board-deep);
+    border-top: 2px solid var(--board-rule-strong);
+  }
+  .info-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--space-7);
+    padding-block: var(--space-7) var(--space-6);
+  }
+  .info-board p {
+    margin-top: var(--space-4);
+    max-width: 52ch;
+    color: var(--on-board-muted);
+  }
+  .info-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-1);
+    align-content: start;
+  }
+  .info-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 44px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .info-links a:hover {
+    color: var(--amber);
+  }
+  .info-links :global(svg) {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: none;
+  }
+  .info-base {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    padding-block: var(--space-4) var(--space-6);
+    border-top: 1px solid var(--board-rule);
+    font-size: var(--step--1);
+    color: var(--on-board-faint);
+  }
+
+  @media (max-width: 40rem) {
+    .mark-name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .info-inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+  }
+</style>

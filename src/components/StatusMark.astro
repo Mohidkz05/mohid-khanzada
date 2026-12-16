@@ -1,0 +1,59 @@
+---
+// Status is a mark, not a hue: each state has its own glyph and word,
+// so the board reads in grayscale and for colour-blind visitors.
+export type Status = 'arrived' | 'running' | 'scheduled' | 'cancelled' | 'shipped' | 'in-progress';
+interface Props {
+  status: Status;
+  surface?: 'board' | 'plate';
+}
+const { status, surface = 'board' } = Astro.props;
+const map = {
+  arrived: { word: 'Arrived', kind: 'arrived' },
+  shipped: { word: 'Shipped', kind: 'arrived' },
+  running: { word: 'Running', kind: 'running' },
+  'in-progress': { word: 'In progress', kind: 'running' },
+  scheduled: { word: 'Scheduled', kind: 'scheduled' },
+  cancelled: { word: 'Cancelled', kind: 'cancelled' },
+} as const;
+const { word, kind } = map[status];
+---
+<span class:list={['status', `status--${kind}`, `status--on-${surface}`]}>
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+    {kind === 'arrived' && <><rect x="1.5" y="1.5" width="13" height="13" fill="currentColor" /><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="var(--status-knock)" stroke-width="2" stroke-linecap="square" /></>}
+    {kind === 'running' && <><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" /><circle cx="8" cy="8" r="3.5" fill="currentColor" /></>}
+    {kind === 'scheduled' && <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2" />}
+    {kind === 'cancelled' && <path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" />}
+  </svg>
+  <span>{word}</span>
+</span>
+
+<style>
+  .status {
+    --status-knock: var(--board);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  svg {
+    width: 0.95em;
+    height: 0.95em;
+    flex: none;
+  }
+  .status--arrived { color: var(--on-board); }
+  .status--running { color: var(--signal-run); }
+  .status--scheduled { color: var(--signal-sched); }
+  .status--cancelled { color: var(--signal-cancel); }
+  .status--cancelled span { text-decoration: line-through; text-decoration-thickness: 2px; }
+
+  .status--on-plate { --status-knock: var(--plate); }
+  .status--on-plate.status--arrived { color: var(--on-plate); }
+  .status--on-plate.status--running { color: var(--signal-run-on-plate); }
+  .status--on-plate.status--scheduled { color: var(--on-plate-muted); }
+  .status--on-plate.status--cancelled { color: var(--signal-cancel-on-plate); }
+</style>

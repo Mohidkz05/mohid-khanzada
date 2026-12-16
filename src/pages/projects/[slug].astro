@@ -1,0 +1,91 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageSign from '../../components/PageSign.astro';
+import MetaRow from '../../components/MetaRow.astro';
+import Plate from '../../components/Plate.astro';
+import StatusMark from '../../components/StatusMark.astro';
+import Icon from '../../components/Icon.astro';
+import BackLink from '../../components/BackLink.astro';
+import { personId } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const url = new URL(`/projects/${entry.id}/`, Astro.site).toString();
+const work = {
+  '@type': d.repo ? 'SoftwareSourceCode' : 'CreativeWork',
+  '@id': `${url}#work`,
+  name: d.title,
+  description: d.description,
+  url,
+  dateCreated: d.year,
+  author: { '@id': personId(Astro.site!) },
+  keywords: d.stack.join(', '),
+  ...(d.repo ? { codeRepository: d.repo } : {}),
+};
+---
+<Base
+  title={`${d.title}: ${d.summary.split(/[,.:]/)[0]}`}
+  description={d.description}
+  breadcrumbs={[{ name: 'Projects', path: '/projects/' }, { name: d.title, path: `/projects/${entry.id}/` }]}
+  schema={[work]}
+>
+  <PageSign title={d.title} lede={d.summary}>
+    <MetaRow items={[{ label: 'Year', value: d.year }, { label: 'Platform', value: d.category }]}>
+      <div>
+        <dt>Status</dt>
+        <dd><StatusMark status={d.status} /></dd>
+      </div>
+    </MetaRow>
+    <div class="links">
+      {d.repo && <a class="plate-btn" href={d.repo} rel="noopener"><Icon name="github" />Source code</a>}
+      {d.live && <a class="plate-btn plate-btn--amber" href={d.live} rel="noopener">Live site<Icon name="arrow-up-right" /></a>}
+    </div>
+  </PageSign>
+
+  <Plate>
+    <div class="prose">
+      <Content />
+    </div>
+    <ul class="stack" aria-label="Stack">
+      {d.stack.map((t) => <li>{t}</li>)}
+    </ul>
+  </Plate>
+
+  <BackLink href="/projects/" label="All projects" />
+</Base>
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-7) 0 0;
+    padding: var(--space-5) 0 0;
+    list-style: none;
+    border-top: 1px solid var(--plate-rule);
+  }
+  .stack li {
+    padding: 0.15em 0.55em;
+    background: var(--board);
+    color: var(--plate);
+    border-radius: 2px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: var(--step--1);
+  }
+</style>

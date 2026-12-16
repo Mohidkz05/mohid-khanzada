@@ -1,0 +1,47 @@
+---
+// A row of labelled facts under a page sign, set like a board's info line.
+interface Props {
+  items: { label: string; value: string; href?: string }[];
+}
+const { items } = Astro.props;
+---
+<dl class="meta">
+  {items.map((i) => (
+    <div>
+      <dt>{i.label}</dt>
+      <dd>{i.href ? <a href={i.href} rel="noopener">{i.value}</a> : i.value}</dd>
+    </div>
+  ))}
+  <slot />
+</dl>
+
+<style>
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    margin: var(--space-5) 0 0;
+  }
+  .meta :global(div) {
+    display: grid;
+    gap: 0.1em;
+  }
+  .meta :global(dt) {
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--on-board-faint);
+  }
+  .meta :global(dd) {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-1);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .meta :global(dd a) {
+    color: var(--amber);
+  }
+</style>

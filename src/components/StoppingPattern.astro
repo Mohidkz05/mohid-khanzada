@@ -1,0 +1,73 @@
+---
+// A stopping pattern: the line a service runs, each stop an outcome.
+interface Props {
+  stops: string[];
+  terminus?: string;
+  surface?: 'board' | 'plate';
+}
+const { stops, terminus, surface = 'board' } = Astro.props;
+---
+<ol class:list={['pattern', `pattern--${surface}`]}>
+  {stops.map((stop) => <li>{stop}</li>)}
+  {terminus && <li class="terminus">{terminus}</li>}
+</ol>
+
+<style>
+  .pattern {
+    --line: var(--amber);
+    --dot-fill: var(--board);
+    --text: var(--on-board);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+  .pattern--plate {
+    --line: var(--on-plate);
+    --dot-fill: var(--plate);
+    --text: var(--on-plate);
+  }
+  li {
+    position: relative;
+    padding: 0 0 var(--space-5) 2.25rem;
+    color: var(--text);
+    max-width: 70ch;
+  }
+  /* The line */
+  li::before {
+    content: '';
+    position: absolute;
+    left: 0.56rem;
+    top: 0.75em;
+    bottom: -0.75em;
+    width: 4px;
+    background: var(--line);
+  }
+  li:last-child::before {
+    display: none;
+  }
+  /* The station */
+  li::after {
+    content: '';
+    position: absolute;
+    left: 0.25rem;
+    top: 0.42em;
+    width: 0.65rem;
+    height: 0.65rem;
+    border: 3px solid var(--line);
+    background: var(--dot-fill);
+    border-radius: 50%;
+  }
+  li:last-child {
+    padding-bottom: 0;
+  }
+  .terminus {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .terminus::after {
+    background: var(--line);
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageSign from '../../components/PageSign.astro';
+import MetaRow from '../../components/MetaRow.astro';
+import Plate from '../../components/Plate.astro';
+import BackLink from '../../components/BackLink.astro';
+import { formatDate } from '../../lib/urls';
+import { personId, websiteId } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing');
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const url = new URL(`/writing/${entry.id}/`, Astro.site).toString();
+const post = {
+  '@type': 'BlogPosting',
+  '@id': `${url}#post`,
+  headline: d.title,
+  description: d.description,
+  url,
+  mainEntityOfPage: url,
+  image: new URL(`/og/writing--${entry.id}.png`, Astro.site).toString(),
+  datePublished: d.published.toISOString(),
+  dateModified: (d.updated ?? d.published).toISOString(),
+  author: { '@id': personId(Astro.site!) },
+  publisher: { '@id': personId(Astro.site!) },
+  isPartOf: { '@id': websiteId(Astro.site!) },
+  keywords: d.tags.join(', '),
+  inLanguage: 'en-AU',
+};
+---
+<Base
+  title={d.title}
+  description={d.description}
+  type="article"
+  published={d.published}
+  modified={d.updated}
+  breadcrumbs={[{ name: 'Writing', path: '/writing/' }, { name: d.title, path: `/writing/${entry.id}/` }]}
+  schema={[post]}
+>
+  <PageSign title={d.title}>
+    <MetaRow
+      items={[
+        { label: 'Published', value: formatDate(d.published) },
+        ...(d.updated ? [{ label: 'Updated', value: formatDate(d.updated) }] : []),
+        { label: 'By', value: 'Mohid Khanzada', href: '/about/' },
+      ]}
+    />
+  </PageSign>
+  <Plate>
+    <article class="prose">
+      <Content />
+    </article>
+  </Plate>
+  <BackLink href="/writing/" label="All writing" />
+</Base>

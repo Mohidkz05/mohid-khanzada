@@ -1,0 +1,110 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageSign from '../../components/PageSign.astro';
+import MetaRow from '../../components/MetaRow.astro';
+import Plate from '../../components/Plate.astro';
+import StatusMark from '../../components/StatusMark.astro';
+import BackLink from '../../components/BackLink.astro';
+import { formatDate } from '../../lib/urls';
+import { personId } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const lab = await getCollection('lab');
+  return lab.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const url = new URL(`/lab/${entry.id}/`, Astro.site).toString();
+const article = {
+  '@type': 'Article',
+  '@id': `${url}#article`,
+  headline: `${d.code}: ${d.title}`,
+  description: d.description,
+  url,
+  datePublished: d.started.toISOString(),
+  ...(d.ended ? { dateModified: d.ended.toISOString() } : {}),
+  author: { '@id': personId(Astro.site!) },
+  about: 'Search engine optimization experiment',
+};
+const meta = [
+  { label: 'Code', value: d.code },
+  { label: d.status === 'scheduled' ? 'Departs' : 'Started', value: formatDate(d.started) },
+  ...(d.checkBy ? [{ label: 'Check by', value: formatDate(d.checkBy) }] : []),
+  ...(d.ended ? [{ label: 'Ended', value: formatDate(d.ended) }] : []),
+];
+---
+<Base
+  title={`${d.code}: ${d.title}`}
+  description={d.description}
+  type="article"
+  published={d.started}
+  breadcrumbs={[{ name: 'SEO Lab', path: '/lab/' }, { name: d.code, path: `/lab/${entry.id}/` }]}
+  schema={[article]}
+>
+  <PageSign title={d.title}>
+    <MetaRow items={meta}>
+      <div>
+        <dt>Status</dt>
+        <dd><StatusMark status={d.status} /></dd>
+      </div>
+    </MetaRow>
+  </PageSign>
+
+  <Plate>
+    <dl class="ticket">
+      <div class="ticket-row">
+        <dt>Hypothesis</dt>
+        <dd>{d.hypothesis}</dd>
+      </div>
+      <div class="ticket-row">
+        <dt>Metric</dt>
+        <dd>{d.metric}</dd>
+      </div>
+      <div class="ticket-row">
+        <dt>Result</dt>
+        <dd>{d.result ?? (d.status === 'scheduled' ? 'Not started yet.' : 'Pending: data still coming in.')}</dd>
+      </div>
+    </dl>
+    <div class="prose">
+      <Content />
+    </div>
+  </Plate>
+
+  <BackLink href="/lab/" label="Lab board" />
+</Base>
+
+<style>
+  .ticket {
+    margin: 0 0 var(--space-7);
+    border-top: 3px solid var(--on-plate);
+  }
+  .ticket-row {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--plate-rule);
+  }
+  .ticket dt {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--on-plate-muted);
+  }
+  .ticket dd {
+    margin: 0;
+    max-width: 62ch;
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+  @media (max-width: 40rem) {
+    .ticket-row {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+</style>

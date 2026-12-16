@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageSign from '../../components/PageSign.astro';
+import Board from '../../components/Board.astro';
+import StatusMark from '../../components/StatusMark.astro';
+import { labServices } from '../../lib/services';
+
+const services = await labServices();
+---
+<Base
+  title="SEO Lab: experiments on this site"
+  description="Mohid Khanzada's public SEO experiment log: indexing, title tests and AI answer-engine citations, each with a hypothesis, a metric and dated results."
+  breadcrumbs={[{ name: 'SEO Lab', path: '/lab/' }]}
+>
+  <PageSign
+    title="SEO Lab"
+    lede="I'm learning SEO by running experiments on this site. Each one gets a hypothesis, a metric and a date before it starts, and the result is published whether it worked or not."
+  />
+  <div class="wrap">
+    <Board caption="SEO experiments" services={services} timeLabel="Departs" />
+    <dl class="legend">
+      <div><dt><StatusMark status="scheduled" /></dt><dd>Planned, with a start date.</dd></div>
+      <div><dt><StatusMark status="running" /></dt><dd>Collecting data now.</dd></div>
+      <div><dt><StatusMark status="arrived" /></dt><dd>Finished, with a result.</dd></div>
+      <div><dt><StatusMark status="cancelled" /></dt><dd>Stopped, with the reason. Never deleted.</dd></div>
+    </dl>
+  </div>
+</Base>
+
+<style>
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-4) var(--space-6);
+    margin: var(--space-6) 0 0;
+  }
+  .legend div {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .legend dd {
+    margin: 0;
+    color: var(--on-board-muted);
+    font-size: var(--step--1);
+  }
+</style>

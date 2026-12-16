@@ -1,0 +1,31 @@
+---
+interface Props {
+  title: string;
+  lede?: string;
+}
+const { title, lede } = Astro.props;
+---
+<header class="page-sign wrap">
+  <h1>{title}</h1>
+  {lede && <p>{lede}</p>}
+  <slot />
+</header>
+
+<style>
+  .page-sign {
+    padding-block: var(--space-8) var(--space-6);
+  }
+  h1 {
+    font-size: var(--step-4);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 0.95;
+  }
+  p {
+    margin-top: var(--space-4);
+    max-width: 60ch;
+    font-size: var(--step-1);
+    line-height: 1.45;
+    color: var(--on-board-muted);
+  }
+</style>

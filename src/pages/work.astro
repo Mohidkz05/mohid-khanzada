@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import PageSign from '../components/PageSign.astro';
+import StoppingPattern from '../components/StoppingPattern.astro';
+import StatusMark from '../components/StatusMark.astro';
+import { ROLES, EDUCATION } from '../data/experience';
+import { SITE } from '../site.config';
+---
+<Base
+  title="Work: roles and what shipped"
+  description="Mohid Khanzada's work history: forward deployed engineer at Appliers AI, software engineering intern at Australian Red Cross Lifeblood, and autonomous vehicles developer at Monash."
+  breadcrumbs={[{ name: 'Work', path: '/work/' }]}
+>
+  <PageSign
+    title="Work"
+    lede="Every role as a service: who ran it, where it went and the stops along the way."
+  />
+
+  <div class="wrap roles">
+    {ROLES.map((r) => (
+      <article class="role" id={r.slug} aria-labelledby={`${r.slug}-h`}>
+        <div class="role-head">
+          <p class="role-time">{r.start} – {r.end}</p>
+          <h2 id={`${r.slug}-h`}>{r.org}</h2>
+          <p class="role-title">{r.title}</p>
+          <p class="role-place">{r.place}</p>
+          <StatusMark status={r.status} />
+          {r.stack.length > 0 && (
+            <ul class="stack" aria-label="Stack">
+              {r.stack.map((t) => <li>{t}</li>)}
+            </ul>
+          )}
+        </div>
+        <div class="role-body">
+          <p class="role-summary">{r.summary}</p>
+          <StoppingPattern stops={r.stops} />
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <section class="wrap edu" aria-labelledby="edu-h">
+    <h2 class="sign" id="edu-h">Education</h2>
+    <ul>
+      {EDUCATION.map((e) => (
+        <li>
+          <span class="edu-time">{e.time}</span>
+          <span class="edu-name">{e.name}</span>
+          <span class="edu-detail">{e.detail} · {e.place}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="edu-cta">Want the full résumé? <a href={`mailto:${SITE.email}?subject=R%C3%A9sum%C3%A9%20request`}>Email me</a> and I'll send the latest copy.</p>
+  </section>
+</Base>
+
+<style>
+  .roles {
+    border-top: 2px solid var(--board-rule-strong);
+  }
+  .role {
+    display: grid;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: var(--space-7);
+    padding-block: var(--space-7);
+    border-bottom: 1px solid var(--board-rule);
+    scroll-margin-top: var(--space-4);
+  }
+  .role-time {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-1);
+    color: var(--amber);
+    text-transform: uppercase;
+  }
+  .role h2 {
+    margin-top: var(--space-2);
+    font-size: var(--step-3);
+    text-transform: uppercase;
+  }
+  .role-title {
+    margin-top: var(--space-3);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-1);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .role-place {
+    margin-block: var(--space-1) var(--space-4);
+    color: var(--on-board-muted);
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stack li {
+    padding: 0.15em 0.55em;
+    border: 1px solid var(--board-rule-strong);
+    border-radius: 2px;
+    font-size: var(--step--1);
+    color: var(--on-board-muted);
+  }
+  .role-summary {
+    max-width: 62ch;
+    margin-bottom: var(--space-6);
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+  .edu {
+    margin-top: var(--space-8);
+  }
+  .edu ul {
+    list-style: none;
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    border-top: 2px solid var(--board-rule-strong);
+  }
+  .edu li {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 16rem) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: baseline;
+    padding: var(--space-4) var(--space-3);
+    border-bottom: 1px solid var(--board-rule);
+  }
+  .edu-time {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--amber);
+  }
+  .edu-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-1);
+    text-transform: uppercase;
+  }
+  .edu-detail {
+    color: var(--on-board-muted);
+  }
+  .edu-cta {
+    margin-top: var(--space-5);
+    color: var(--on-board-muted);
+  }
+  .edu-cta a {
+    color: var(--amber);
+    font-weight: 600;
+  }
+  @media (max-width: 52rem) {
+    .role {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+    .edu li {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+</style>
